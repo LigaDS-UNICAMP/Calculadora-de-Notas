@@ -76,7 +76,7 @@ def extrair_criterios(tipo: str, conteudo: bytes | str | list, mime_type: str, c
     # Primeira tentativa
     try:
         resposta = cliente.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=montar_conteudo(_PROMPT_EXTRACAO),
             config=config,
         )
@@ -87,7 +87,7 @@ def extrair_criterios(tipo: str, conteudo: bytes | str | list, mime_type: str, c
     # Segunda tentativa com prompt de correção
     try:
         resposta = cliente.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=montar_conteudo(_PROMPT_CORRECAO),
             config=config,
         )
